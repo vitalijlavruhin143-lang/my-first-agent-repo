@@ -1,91 +1,87 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager - Управление задачами и проектами</title>
+    <title>Sales Training Tracker | Cyberpunk Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1><span class="neon-text">TASK</span> MANAGER</h1>
-            <p class="subtitle">Управление задачами и проектами</p>
-        </header>
-
-        <nav class="tabs">
-            <button class="tab-btn active" data-tab="projects">Проекты</button>
-            <button class="tab-btn" data-tab="tasks">Задачи</button>
-        </nav>
-
-        <!-- Projects Section -->
-        <section id="projects" class="tab-content active">
-            <div class="form-container">
-                <h2>Новый проект</h2>
-                <form id="project-form">
-                    <input type="text" id="project-name" placeholder="Название проекта" required>
-                    <textarea id="project-description" placeholder="Описание проекта"></textarea>
-                    <button type="submit" class="btn-primary">Создать проект</button>
-                </form>
+    <div class="cyber-grid"></div>
+    
+    <header class="main-header">
+        <div class="header-content">
+            <h1><span class="neon-text cyan">SALES</span> <span class="neon-text magenta">TRAINING</span> TRACKER</h1>
+            <p class="subtitle">Competency Dashboard & Audit System v2.0</p>
+        </div>
+        <div class="system-status">
+            <div class="status-indicator">
+                <span class="blink-dot"></span> SYSTEM ONLINE
             </div>
+        </div>
+    </header>
 
-            <div class="list-container">
-                <h2>Мои проекты</h2>
-                <div id="projects-list" class="cards-grid"></div>
-            </div>
-        </section>
+    <main class="dashboard-container">
+        <!-- Sidebar: Goals & Manager Management -->
+        <aside class="sidebar-panel">
+            <section class="panel goals-panel">
+                <h2 class="panel-title"><span class="icon">🎯</span> STRATEGIC GOALS</h2>
+                <ul class="goals-list" id="goalsList">
+                    <!-- Goals injected by JS -->
+                </ul>
+            </section>
 
-        <!-- Tasks Section -->
-        <section id="tasks" class="tab-content">
-            <div class="form-container">
-                <h2>Новая задача</h2>
-                <form id="task-form">
-                    <input type="text" id="task-title" placeholder="Название задачи" required>
-                    <textarea id="task-description" placeholder="Описание задачи"></textarea>
-                    <select id="task-priority">
-                        <option value="low">Низкий приоритет</option>
-                        <option value="medium" selected>Средний приоритет</option>
-                        <option value="high">Высокий приоритет</option>
-                    </select>
-                    <select id="task-project">
-                        <option value="">Без проекта</option>
-                    </select>
-                    <button type="submit" class="btn-primary">Создать задачу</button>
-                </form>
-            </div>
-
-            <div class="list-container">
-                <h2>Мои задачи</h2>
-                <div class="filters">
-                    <button class="filter-btn active" data-filter="all">Все</button>
-                    <button class="filter-btn" data-filter="pending">В ожидании</button>
-                    <button class="filter-btn" data-filter="completed">Завершены</button>
+            <section class="panel managers-panel">
+                <h2 class="panel-title"><span class="icon">👥</span> MANAGERS (MOP)</h2>
+                <div class="input-group">
+                    <input type="text" id="managerInput" placeholder="Enter Manager Name..." maxlength="20">
+                    <button id="addManagerBtn" class="cyber-btn cyan">ADD</button>
                 </div>
-                <div id="tasks-list" class="cards-grid"></div>
+                <ul class="managers-list" id="managersList">
+                    <!-- Managers injected by JS -->
+                </ul>
+            </section>
+
+            <section class="panel analytics-panel">
+                <h2 class="panel-title"><span class="icon">📊</span> READINESS METRICS</h2>
+                <div class="progress-container">
+                    <div class="progress-label">Overall Readiness</div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="readinessBar"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="sessionsAudited">0/6 Sessions Audited</span>
+                        <span id="readinessPercent">0%</span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Content: Timeline Grid -->
+        <section class="timeline-section">
+            <h2 class="section-title"><span class="neon-text cyan">TRAINING</span> TIMELINE</h2>
+            <div class="timeline-grid" id="timelineGrid">
+                <!-- Session Cards injected by JS -->
             </div>
         </section>
-    </div>
+    </main>
 
-    <!-- Modal for editing -->
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2 id="modal-title">Редактировать</h2>
-            <form id="edit-form">
-                <input type="hidden" id="edit-id">
-                <input type="hidden" id="edit-type">
-                <input type="text" id="edit-title" required>
-                <textarea id="edit-description"></textarea>
-                <select id="edit-priority" style="display: none;">
-                    <option value="low">Низкий приоритет</option>
-                    <option value="medium">Средний приоритет</option>
-                    <option value="high">Высокий приоритет</option>
-                </select>
-                <select id="edit-project" style="display: none;">
-                    <option value="">Без проекта</option>
-                </select>
-                <button type="submit" class="btn-primary">Сохранить</button>
-            </form>
+    <!-- Modal for Session Details -->
+    <div class="modal-overlay" id="sessionModal">
+        <div class="modal-content cyber-card">
+            <div class="modal-header">
+                <h2 id="modalTitle">Session Details</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="managers-assessment-container" id="assessmentContainer">
+                    <!-- Dynamic Assessment Rows injected by JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cyber-btn magenta" id="saveAuditBtn">SAVE AUDIT DATA</button>
+            </div>
         </div>
     </div>
 
