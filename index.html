@@ -1,89 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sales Training Tracker | Cyberpunk Dashboard</title>
+    <title>SALES TRAINING TRACKER // ПУЛЬТ УПРАВЛЕНИЯ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="cyber-grid"></div>
+    <div class="cyber-grid-bg"></div>
     
     <header class="main-header">
         <div class="header-content">
-            <h1><span class="neon-text cyan">SALES</span> <span class="neon-text magenta">TRAINING</span> TRACKER</h1>
-            <p class="subtitle">Competency Dashboard & Audit System v2.0</p>
-        </div>
-        <div class="system-status">
-            <div class="status-indicator">
-                <span class="blink-dot"></span> SYSTEM ONLINE
+            <h1 class="glitch-text" data-text="SALES TRAINING TRACKER">SALES TRAINING TRACKER</h1>
+            <div class="subtitle">ПУЛЬТ УПРАВЛЕНИЯ ОБУЧЕНИЕМ МОП</div>
+            <div class="system-status">
+                <span class="status-dot"></span> SYSTEM ONLINE
             </div>
         </div>
     </header>
 
-    <main class="dashboard-container">
-        <!-- Sidebar: Goals & Manager Management -->
-        <aside class="sidebar-panel">
-            <section class="panel goals-panel">
-                <h2 class="panel-title"><span class="icon">🎯</span> STRATEGIC GOALS</h2>
-                <ul class="goals-list" id="goalsList">
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="panel goals-panel">
+                <h2 class="panel-title">СТРАТЕГИЧЕСКИЕ ЦЕЛИ КУРСА</h2>
+                <div id="goals-list" class="goals-list">
                     <!-- Goals injected by JS -->
-                </ul>
-            </section>
-
-            <section class="panel managers-panel">
-                <h2 class="panel-title"><span class="icon">👥</span> MANAGERS (MOP)</h2>
-                <div class="input-group">
-                    <input type="text" id="managerInput" placeholder="Enter Manager Name..." maxlength="20">
-                    <button id="addManagerBtn" class="cyber-btn cyan">ADD</button>
                 </div>
-                <ul class="managers-list" id="managersList">
+            </div>
+
+            <div class="panel managers-panel">
+                <h2 class="panel-title">МЕНЕДЖЕРЫ (МОП)</h2>
+                <div class="input-group">
+                    <input type="text" id="manager-input" placeholder="ВВЕСТИ ИМЯ МОП..." maxlength="20">
+                    <button id="add-manager-btn" class="cyber-btn">+</button>
+                </div>
+                <ul id="managers-list" class="managers-list">
                     <!-- Managers injected by JS -->
                 </ul>
-            </section>
+            </div>
 
-            <section class="panel analytics-panel">
-                <h2 class="panel-title"><span class="icon">📊</span> READINESS METRICS</h2>
-                <div class="progress-container">
-                    <div class="progress-label">Overall Readiness</div>
-                    <div class="progress-bar-bg">
-                        <div class="progress-bar-fill" id="readinessBar"></div>
-                    </div>
-                    <div class="progress-stats">
-                        <span id="sessionsAudited">0/6 Sessions Audited</span>
-                        <span id="readinessPercent">0%</span>
-                    </div>
+            <div class="panel analytics-panel">
+                <h2 class="panel-title">МЕТРИКИ ГОТОВНОСТИ</h2>
+                <div class="metric-row">
+                    <span>Прогресс курса:</span>
+                    <span id="progress-text" class="neon-cyan">0%</span>
                 </div>
-            </section>
+                <div class="progress-bar-container">
+                    <div id="main-progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="metric-row">
+                    <span>Занятий пройдено:</span>
+                    <span id="sessions-count" class="neon-cyan">0 / 6</span>
+                </div>
+                
+                <button id="export-report-btn" class="cyber-btn export-btn">
+                    📥 СКАЧАТЬ ПОЛНЫЙ ОТЧЕТ
+                </button>
+            </div>
         </aside>
 
-        <!-- Main Content: Timeline Grid -->
-        <section class="timeline-section">
-            <h2 class="section-title"><span class="neon-text cyan">TRAINING</span> TIMELINE</h2>
-            <div class="timeline-grid" id="timelineGrid">
-                <!-- Session Cards injected by JS -->
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <h2 class="section-title">СЕТКА ЗАНЯТИЙ И ТРЕНИНГОВ</h2>
+            <div id="sessions-grid" class="sessions-grid">
+                <!-- Sessions injected by JS -->
             </div>
-        </section>
-    </main>
+        </main>
+    </div>
 
-    <!-- Modal for Session Details -->
-    <div class="modal-overlay" id="sessionModal">
-        <div class="modal-content cyber-card">
+    <!-- MODAL -->
+    <div id="audit-modal" class="modal-overlay">
+        <div class="modal-content">
             <div class="modal-header">
-                <h2 id="modalTitle">Session Details</h2>
-                <button class="close-modal" id="closeModal">&times;</button>
+                <h3 id="modal-title">ОЦЕНКА КОМПЕТЕНЦИЙ</h3>
+                <button class="close-modal">&times;</button>
             </div>
-            <div class="modal-body">
-                <div class="managers-assessment-container" id="assessmentContainer">
-                    <!-- Dynamic Assessment Rows injected by JS -->
-                </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic Content -->
             </div>
             <div class="modal-footer">
-                <button class="cyber-btn magenta" id="saveAuditBtn">SAVE AUDIT DATA</button>
+                <button id="save-audit-btn" class="cyber-btn save-btn">СОХРАНИТЬ АУДИТ ДАННЫХ</button>
             </div>
         </div>
     </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">Данные сохранены</div>
 
     <script src="script.js"></script>
 </body>
