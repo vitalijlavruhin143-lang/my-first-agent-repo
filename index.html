@@ -3,94 +3,992 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SALES TRAINING TRACKER // ПУЛЬТ УПРАВЛЕНИЯ</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>BPMN Экономика - PushkinPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .nav-tabs-custom {
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: #64748b;
+            padding: 0.75rem 1.5rem;
+            margin-right: 0.5rem;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs-custom .nav-link:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .card-custom {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            text-align: center;
+            padding: 1.25rem;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .text-success-custom { color: var(--success); }
+        .text-danger-custom { color: var(--danger); }
+        .text-warning-custom { color: var(--warning); }
+        .text-primary-custom { color: var(--primary); }
+
+        .badge-va { background-color: var(--success); color: white; }
+        .badge-bva { background-color: var(--primary); color: white; }
+        .badge-nva { background-color: var(--danger); color: white; }
+
+        .bar-chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem 0;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-label {
+            min-width: 200px;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .bar-fill-ideal { background: var(--primary); }
+        .bar-fill-fact { background: var(--warning); }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .table-custom th {
+            background: #f1f5f9;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table-custom td {
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        .form-control-sm-custom {
+            width: 80px;
+            text-align: right;
+        }
+
+        canvas.donut-chart {
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .progress-fill-custom {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+    </style>
 </head>
 <body>
-    <div class="cyber-grid-bg"></div>
-    
-    <header class="main-header">
-        <div class="header-content">
-            <h1 class="glitch-text" data-text="SALES TRAINING TRACKER">SALES TRAINING TRACKER</h1>
-            <div class="subtitle">ПУЛЬТ УПРАВЛЕНИЯ ОБУЧЕНИЕМ МОП</div>
-            <div class="system-status">
-                <span class="status-dot"></span> SYSTEM ONLINE
+    <div class="header-gradient">
+        <div class="container">
+            <h1 class="mb-2"><i class="bi bi-graph-up-arrow me-2"></i>BPMN Экономика PushkinPro</h1>
+            <p class="mb-0 opacity-75">Расчёт стоимости и анализ эффективности процессов рекламного агентства</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <ul class="nav nav-tabs-custom" id="mainTabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-input">Входные данные</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cost">Карта стоимости</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-losses">Топ-3 потерь</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-va">Добавленная стоимость</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-profit">Прибыль</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-risks">Риски</button></li>
+        </ul>
+
+        <div class="tab-content" id="mainTabsContent">
+            <!-- Вкладка 1: Входные данные -->
+            <div class="tab-pane fade show active" id="tab-input">
+                <div class="card-custom">
+                    <h5 class="mb-4"><i class="bi bi-sliders me-2"></i>Параметры расчёта</h5>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Ставка AM (₽/ч)</label>
+                            <input type="number" class="form-control form-control-sm-custom" id="rate-am" value="1500" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Ставка Dir (₽/ч)</label>
+                            <input type="number" class="form-control form-control-sm-custom" id="rate-dir" value="3000" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Ставка Creative (₽/ч)</label>
+                            <input type="number" class="form-control form-control-sm-custom" id="rate-creative" value="2500" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Ставка Media (₽/ч)</label>
+                            <input type="number" class="form-control form-control-sm-custom" id="rate-media" value="2000" onchange="recalc()">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Выручка (₽)</label>
+                            <input type="number" class="form-control" id="revenue" value="1200000" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Бюджет размещения (₽)</label>
+                            <input type="number" class="form-control" id="placementBudget" value="5000000" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Договорный срок (дней)</label>
+                            <input type="number" class="form-control" id="contractDays" value="50" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Годовой фонд креатива (ч)</label>
+                            <input type="number" class="form-control" id="creativeFund" value="1760" onchange="recalc()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Вероятность отказа (%)</label>
+                            <input type="number" class="form-control" id="rejectProb" value="15" onchange="recalc()">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-custom table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Задача</th>
+                                    <th>Участник</th>
+                                    <th>Категория</th>
+                                    <th>Часы</th>
+                                    <th>k</th>
+                                    <th>Время (ч)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tasksTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка 2: Карта стоимости -->
+            <div class="tab-pane fade" id="tab-cost">
+                <div class="card-custom">
+                    <h5 class="mb-4"><i class="bi bi-pie-chart me-2"></i>Карта стоимости процесса</h5>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label text-primary-custom">Себестоимость идеальная</div>
+                                <div class="kpi-value text-primary-custom" id="kpi-cost-ideal">0 ₽</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label text-warning-custom">Себестоимость фактическая</div>
+                                <div class="kpi-value text-warning-custom" id="kpi-cost-fact">0 ₽</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label text-danger-custom">Потери</div>
+                                <div class="kpi-value text-danger-custom" id="kpi-losses">0 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bar-chart-container" id="costBarChart"></div>
+
+                    <div class="table-responsive mt-4">
+                        <table class="table table-custom table-striped">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Задача</th>
+                                    <th>Участник</th>
+                                    <th>Часы</th>
+                                    <th>k</th>
+                                    <th>Ставка</th>
+                                    <th>1 проход (₽)</th>
+                                    <th>Факт (₽)</th>
+                                    <th>Потери (₽)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="costTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка 3: Топ-3 потерь -->
+            <div class="tab-pane fade" id="tab-losses">
+                <div class="card-custom">
+                    <h5 class="mb-4"><i class="bi bi-exclamation-triangle me-2"></i>Топ-3 источника потерь</h5>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Место</th>
+                                    <th>№</th>
+                                    <th>Задача</th>
+                                    <th>Потери (₽)</th>
+                                    <th>Доля %</th>
+                                    <th>Визуализация</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lossesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <h6><i class="bi bi-lightbulb me-2"></i>Анализ потерь</h6>
+                        <p class="mb-0" id="lossesAnalysis">Загрузка анализа...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка 4: Добавленная стоимость -->
+            <div class="tab-pane fade" id="tab-va">
+                <div class="card-custom">
+                    <h5 class="mb-4"><i class="bi bi-gem me-2"></i>Анализ добавленной стоимости</h5>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label badge-va">VA (Value Added)</div>
+                                <div class="kpi-value text-success-custom" id="kpi-va-sum">0 ₽</div>
+                                <div class="small text-muted" id="kpi-va-pct">0%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label badge-bva">BVA (Business VA)</div>
+                                <div class="kpi-value text-primary-custom" id="kpi-bva-sum">0 ₽</div>
+                                <div class="small text-muted" id="kpi-bva-pct">0%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label badge-nva">NVA (Non-VA)</div>
+                                <div class="kpi-value text-danger-custom" id="kpi-nva-sum">0 ₽</div>
+                                <div class="small text-muted" id="kpi-nva-pct">0%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <canvas id="donutChart" class="donut-chart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="table-responsive">
+                                <table class="table table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>Задача</th>
+                                            <th>Категория</th>
+                                            <th>Стоимость (₽)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vaTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="info-box mt-3">
+                                <p class="mb-0" id="vaRecommendation">Загрузка рекомендации...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка 5: Прибыль -->
+            <div class="tab-pane fade" id="tab-profit">
+                <div class="card-custom">
+                    <h5 class="mb-4"><i class="bi bi-cash-coin me-2"></i>Анализ прибыльности</h5>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label text-success-custom">Прибыль идеальная</div>
+                                <div class="kpi-value text-success-custom" id="kpi-profit-ideal">0 ₽</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label text-warning-custom">Прибыль фактическая</div>
+                                <div class="kpi-value text-warning-custom" id="kpi-profit-fact">0 ₽</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="kpi-label text-danger-custom">Падение маржи</div>
+                                <div class="kpi-value text-danger-custom" id="kpi-margin-drop">0 п.п.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bar-chart-container mb-4" id="profitBarChart"></div>
+
+                    <div class="table-responsive">
+                        <table class="table table-custom table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Показатель</th>
+                                    <th>Идеальный</th>
+                                    <th>Фактический</th>
+                                    <th>Δ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="profitTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка 6: Риски -->
+            <div class="tab-pane fade" id="tab-risks">
+                <div class="card-custom">
+                    <h5 class="mb-4"><i class="bi bi-shield-exclamation me-2"></i>Анализ рисков</h5>
+                    
+                    <!-- Деньги под риском -->
+                    <div class="mb-5">
+                        <h6 class="border-bottom pb-2 mb-3"><i class="bi bi-currency-dollar me-2"></i>Деньги под риском</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Затраты до шага 7</div>
+                                    <div class="kpi-value" id="risk-costs-before-7">0 ₽</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Вероятность отказа</div>
+                                    <div class="kpi-value" id="risk-reject-prob">15%</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label text-danger-custom">Ожидаемые потери</div>
+                                    <div class="kpi-value text-danger-custom" id="risk-expected-loss">0 ₽</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Скорр. рентабельность</div>
+                                    <div class="kpi-value" id="risk-adjusted-roi">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Цена просрочки -->
+                    <div class="mb-5">
+                        <h6 class="border-bottom pb-2 mb-3"><i class="bi bi-clock-history me-2"></i>Цена просрочки</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Цикл AS-IS</div>
+                                    <div class="kpi-value" id="cycle-asis">0 дн.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Цикл идеальный</div>
+                                    <div class="kpi-value text-success-custom" id="cycle-ideal">0 дн.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label text-warning-custom">Просрочка</div>
+                                    <div class="kpi-value text-warning-custom" id="cycle-delay">0 дн.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label text-danger-custom">Пени (0.1%/день)</div>
+                                    <div class="kpi-value text-danger-custom" id="cycle-penalty">0 ₽</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Упущенная выгода -->
+                    <div>
+                        <h6 class="border-bottom pb-2 mb-3"><i class="bi bi-trend-down me-2"></i>Упущенная выгода</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Часы креатива (факт)</div>
+                                    <div class="kpi-value" id="opp-creative-fact">0 ч</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Часы креатива (идеал)</div>
+                                    <div class="kpi-value text-success-custom" id="opp-creative-ideal">0 ч</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Проектов в год</div>
+                                    <div class="kpi-value" id="opp-projects-year">0</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <div class="kpi-label text-danger-custom">Упущенная прибыль</div>
+                                    <div class="kpi-value text-danger-custom" id="opp-lost-profit">0 ₽</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </header>
+    </div>
 
-    <div class="dashboard-container">
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="panel goals-panel">
-                <h2 class="panel-title">СТРАТЕГИЧЕСКИЕ ЦЕЛИ КУРСА</h2>
-                <div id="goals-list" class="goals-list">
-                    <!-- Goals injected by JS -->
-                </div>
-            </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // === ДАННЫЕ ===
+        const tasks = [
+            { id: '1', name: 'Приём и регистрация заявки', participant: 'am', hours: 0.5, k: 1.0, days: 1, category: 'BVA' },
+            { id: '2', name: 'Брифинг с клиентом', participant: 'am', hours: 3, k: 1.0, days: 1, category: 'BVA' },
+            { id: '3', name: 'Оформление креативного брифа', participant: 'am', hours: 6, k: 1.5, days: 1, category: 'BVA' },
+            { id: '4', name: 'Утверждение брифа', participant: 'dir', hours: 2, k: 1.5, days: 2, category: 'BVA' },
+            { id: '5a', name: 'Разработка творческой концепции', participant: 'creative', hours: 40, k: 1.3, days: 5, category: 'VA' },
+            { id: '5b', name: 'Разработка медиаплана', participant: 'media', hours: 24, k: 1.3, days: 3, category: 'VA' },
+            { id: '6', name: 'Презентация концепции и медиаплана', participant: 'am', hours: 8, k: 1.4, days: 2, category: 'BVA' },
+            { id: '7', name: 'Подписание договора', participant: 'am', hours: 4, k: 1.0, days: 2, category: 'BVA' },
+            { id: '8', name: 'Согласование бюджета и сроков', participant: 'am', hours: 4, k: 1.0, days: 2, category: 'BVA' },
+            { id: '9', name: 'Производство рекламных материалов', participant: 'creative', hours: 60, k: 1.5, days: 7, category: 'VA' },
+            { id: '10', name: 'Сопровождение проверки материалов', participant: 'am', hours: 2, k: 1.5, days: 1, category: 'BVA' },
+            { id: '11', name: 'Запуск рекламной кампании', participant: 'media', hours: 8, k: 1.0, days: 30, category: 'VA' },
+            { id: '12', name: 'Мониторинг показателей', participant: 'media', hours: 40, k: 1.0, days: 30, category: 'VA' },
+            { id: '13', name: 'Подготовка финального отчёта', participant: 'am', hours: 10, k: 1.0, days: 30, category: 'BVA' },
+            { id: '14', name: 'Приёмка результатов', participant: 'am', hours: 2, k: 1.0, days: 30, category: 'BVA' }
+        ];
 
-            <div class="panel managers-panel">
-                <h2 class="panel-title">МЕНЕДЖЕРЫ (МОП)</h2>
-                <div class="input-group">
-                    <input type="text" id="manager-input" placeholder="ВВЕСТИ ИМЯ МОП..." maxlength="20">
-                    <button id="add-manager-btn" class="cyber-btn">+</button>
-                </div>
-                <ul id="managers-list" class="managers-list">
-                    <!-- Managers injected by JS -->
-                </ul>
-            </div>
+        const timeGroups = [
+            { name: 'Заявка+брифинг+бриф', tasks: ['1','2','3'], baseDays: 1, k: 1.0 },
+            { name: 'Утверждение брифа', tasks: ['4'], baseDays: 2, k: 1.5 },
+            { name: 'Концепция (5a) / Медиаплан (5b)', tasks: ['5a','5b'], baseDays: 5, k: 1.3, parallel: true },
+            { name: 'Презентация+согласование', tasks: ['6'], baseDays: 2, k: 1.4 },
+            { name: 'Договор+бюджет', tasks: ['7','8'], baseDays: 2, k: 1.0 },
+            { name: 'Производство материалов', tasks: ['9'], baseDays: 7, k: 1.5 },
+            { name: 'Запуск+мониторинг+отчёт', tasks: ['11','12','13','14'], baseDays: 30, k: 1.0 }
+        ];
 
-            <div class="panel analytics-panel">
-                <h2 class="panel-title">МЕТРИКИ ГОТОВНОСТИ</h2>
-                <div class="metric-row">
-                    <span>Прогресс курса:</span>
-                    <span id="progress-text" class="neon-cyan">0%</span>
+        const participantNames = { 
+            'am': 'Аккаунт-менеджер', 
+            'dir': 'Руководитель', 
+            'creative': 'Креативный отдел', 
+            'media': 'Медиапланировщик' 
+        };
+
+        const payments = [ 
+            { step: '7', amount: 360000, label: 'Аванс 30%' }, 
+            { step: '10', amount: 480000, label: 'Приёмка 40%' }, 
+            { step: '14', amount: 360000, label: 'Результат 30%' } 
+        ];
+
+        // === ФОРМАТИРОВАНИЕ ===
+        function fmtMoney(n) {
+            return Math.round(n).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        function fmtNum(n, decimals = 1) {
+            return n.toFixed(decimals);
+        }
+
+        function fmtPct(n) {
+            return fmtNum(n, 1) + '%';
+        }
+
+        // === РАСЧЁТЫ ===
+        function getRates() {
+            return {
+                'am': parseFloat(document.getElementById('rate-am').value) || 0,
+                'dir': parseFloat(document.getElementById('rate-dir').value) || 0,
+                'creative': parseFloat(document.getElementById('rate-creative').value) || 0,
+                'media': parseFloat(document.getElementById('rate-media').value) || 0
+            };
+        }
+
+        function getFinancialParams() {
+            return {
+                revenue: parseFloat(document.getElementById('revenue').value) || 0,
+                placementBudget: parseFloat(document.getElementById('placementBudget').value) || 0,
+                contractDays: parseFloat(document.getElementById('contractDays').value) || 0,
+                creativeFund: parseFloat(document.getElementById('creativeFund').value) || 0,
+                rejectProb: parseFloat(document.getElementById('rejectProb').value) || 0
+            };
+        }
+
+        function calculateTaskCosts(task, rates) {
+            const rate = rates[task.participant] || 0;
+            const cost1 = task.hours * rate;
+            const costFact = cost1 * task.k;
+            const loss = costFact - cost1;
+            return { cost1, costFact, loss, rate };
+        }
+
+        function recalc() {
+            const rates = getRates();
+            const params = getFinancialParams();
+
+            // Рассчитываем стоимости для всех задач
+            const taskCosts = tasks.map(t => ({
+                ...t,
+                ...calculateTaskCosts(t, rates)
+            }));
+
+            // Обновляем таблицу задач во вкладке "Входные данные"
+            renderTasksTable(taskCosts);
+
+            // Общие показатели
+            const totalCost1 = taskCosts.reduce((sum, t) => sum + t.cost1, 0);
+            const totalCostFact = taskCosts.reduce((sum, t) => sum + t.costFact, 0);
+            const totalLoss = totalCostFact - totalCost1;
+
+            // KPI Карта стоимости
+            document.getElementById('kpi-cost-ideal').textContent = fmtMoney(totalCost1);
+            document.getElementById('kpi-cost-fact').textContent = fmtMoney(totalCostFact);
+            document.getElementById('kpi-losses').textContent = fmtMoney(totalLoss);
+
+            // Bar Chart стоимости
+            renderCostBarChart(taskCosts);
+
+            // Таблица стоимости
+            renderCostTable(taskCosts);
+
+            // Топ-3 потерь
+            renderLossesTable(taskCosts, totalLoss);
+
+            // Добавленная стоимость
+            renderVAAnalysis(taskCosts, totalCostFact);
+
+            // Прибыль
+            renderProfitAnalysis(params, totalCost1, totalCostFact);
+
+            // Риски
+            renderRisks(taskCosts, params);
+        }
+
+        function renderTasksTable(taskCosts) {
+            const tbody = document.getElementById('tasksTableBody');
+            tbody.innerHTML = taskCosts.map(t => `
+                <tr>
+                    <td>${t.id}</td>
+                    <td>${t.name}</td>
+                    <td>${participantNames[t.participant]}</td>
+                    <td><span class="badge ${t.category === 'VA' ? 'badge-va' : t.category === 'BVA' ? 'badge-bva' : 'badge-nva'}">${t.category}</span></td>
+                    <td><input type="number" class="form-control form-control-sm" style="width:70px" value="${t.hours}" onchange="updateTask('${t.id}', 'hours', this.value)"></td>
+                    <td><input type="number" class="form-control form-control-sm" style="width:60px" value="${t.k}" step="0.1" onchange="updateTask('${t.id}', 'k', this.value)"></td>
+                    <td class="text-end fw-bold">${fmtNum(t.hours * t.k, 2)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function updateTask(id, field, value) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task[field] = parseFloat(value) || 0;
+                recalc();
+            }
+        }
+
+        function renderCostBarChart(taskCosts) {
+            const container = document.getElementById('costBarChart');
+            const maxVal = Math.max(...taskCosts.map(t => t.costFact));
+            
+            container.innerHTML = taskCosts.map(t => `
+                <div class="bar-row">
+                    <div class="bar-label">${t.id}. ${t.name.substring(0, 30)}${t.name.length > 30 ? '...' : ''}</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill bar-fill-ideal" style="width: ${(t.cost1 / maxVal) * 100}%"></div>
+                    </div>
+                    <div class="bar-wrapper" style="flex:0.5">
+                        <div class="bar-fill bar-fill-fact" style="width: ${(t.costFact / maxVal) * 100}%"></div>
+                    </div>
+                    <span class="small text-muted" style="min-width:80px">${fmtMoney(t.costFact)}</span>
                 </div>
-                <div class="progress-bar-container">
-                    <div id="main-progress-bar" class="progress-bar"></div>
-                </div>
-                <div class="metric-row">
-                    <span>Занятий пройдено:</span>
-                    <span id="sessions-count" class="neon-cyan">0 / 6</span>
-                </div>
+            `).join('');
+        }
+
+        function renderCostTable(taskCosts) {
+            const tbody = document.getElementById('costTableBody');
+            tbody.innerHTML = taskCosts.map(t => `
+                <tr>
+                    <td>${t.id}</td>
+                    <td>${t.name}</td>
+                    <td>${participantNames[t.participant]}</td>
+                    <td>${fmtNum(t.hours, 1)}</td>
+                    <td>${fmtNum(t.k, 2)}</td>
+                    <td>${fmtMoney(t.rate)}</td>
+                    <td>${fmtMoney(t.cost1)}</td>
+                    <td>${fmtMoney(t.costFact)}</td>
+                    <td class="${t.loss > 0 ? 'text-danger-custom fw-bold' : ''}">${t.loss > 0 ? fmtMoney(t.loss) : '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderLossesTable(taskCosts, totalLoss) {
+            const losses = taskCosts.filter(t => t.loss > 0).sort((a, b) => b.loss - a.loss);
+            const top3 = losses.slice(0, 3);
+            
+            const tbody = document.getElementById('lossesTableBody');
+            tbody.innerHTML = top3.map((t, idx) => {
+                const share = totalLoss > 0 ? (t.loss / totalLoss) * 100 : 0;
+                return `
+                    <tr>
+                        <td><span class="badge ${idx === 0 ? 'bg-danger' : idx === 1 ? 'bg-warning' : 'bg-secondary'}">#${idx + 1}</span></td>
+                        <td>${t.id}</td>
+                        <td>${t.name}</td>
+                        <td class="text-danger-custom fw-bold">${fmtMoney(t.loss)}</td>
+                        <td>${fmtPct(share)}</td>
+                        <td>
+                            <div class="progress-bar-custom" style="width: 150px">
+                                <div class="progress-fill-custom bg-danger" style="width: ${share}%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Анализ
+            const step9 = taskCosts.find(t => t.id === '9');
+            const analysis = `Наибольшие потери наблюдаются на этапах с высоким коэффициентом k. 
+                ${top3.length > 0 ? `Лидер потерь: "${top3[0].name}" (${fmtMoney(top3[0].loss)}). ` : ''}
+                ${step9 && step9.loss > 0 ? `Шаг 9 "Производство рекламных материалов" является узким местом процесса с потерями ${fmtMoney(step9.loss)}. 
+                Рекомендуется оптимизировать процессы производства для снижения коэффициента переработок.` : ''}`;
+            document.getElementById('lossesAnalysis').textContent = analysis.trim();
+        }
+
+        function renderVAAnalysis(taskCosts, totalCostFact) {
+            const va = taskCosts.filter(t => t.category === 'VA').reduce((sum, t) => sum + t.costFact, 0);
+            const bva = taskCosts.filter(t => t.category === 'BVA').reduce((sum, t) => sum + t.costFact, 0);
+            const nva = taskCosts.filter(t => t.category === 'NVA').reduce((sum, t) => sum + t.costFact, 0);
+
+            const vaPct = totalCostFact > 0 ? (va / totalCostFact) * 100 : 0;
+            const bvaPct = totalCostFact > 0 ? (bva / totalCostFact) * 100 : 0;
+            const nvaPct = totalCostFact > 0 ? (nva / totalCostFact) * 100 : 0;
+
+            document.getElementById('kpi-va-sum').textContent = fmtMoney(va);
+            document.getElementById('kpi-va-pct').textContent = fmtPct(vaPct);
+            document.getElementById('kpi-bva-sum').textContent = fmtMoney(bva);
+            document.getElementById('kpi-bva-pct').textContent = fmtPct(bvaPct);
+            document.getElementById('kpi-nva-sum').textContent = fmtMoney(nva);
+            document.getElementById('kpi-nva-pct').textContent = fmtPct(nvaPct);
+
+            // Donut Chart
+            drawDonutChart(va, bva, nva, vaPct, bvaPct, nvaPct);
+
+            // Таблица
+            const tbody = document.getElementById('vaTableBody');
+            tbody.innerHTML = taskCosts.map(t => `
+                <tr>
+                    <td>${t.name}</td>
+                    <td><span class="badge ${t.category === 'VA' ? 'badge-va' : t.category === 'BVA' ? 'badge-bva' : 'badge-nva'}">${t.category}</span></td>
+                    <td>${fmtMoney(t.costFact)}</td>
+                </tr>
+            `).join('');
+
+            // Рекомендация
+            let recommendation = '';
+            if (vaPct < 50) {
+                recommendation = `Низкая доля VA (${fmtPct(vaPct)}). Рекомендуется автоматизировать BVA-процессы (брифинг, согласования) для увеличения доли творческой работы.`;
+            } else if (bvaPct > 40) {
+                recommendation = `Высокая доля BVA (${fmtPct(bvaPct)}). Рассмотрите возможность внедрения шаблонов и стандартов для сокращения времени на административные задачи.`;
+            } else {
+                recommendation = `Сбалансированная структура затрат. Доля VA (${fmtPct(vaPct)}) находится в приемлемом диапазоне.`;
+            }
+            document.getElementById('vaRecommendation').textContent = recommendation;
+        }
+
+        function drawDonutChart(va, bva, nva, vaPct, bvaPct, nvaPct) {
+            const canvas = document.getElementById('donutChart');
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const radius = Math.min(centerX, centerY) - 40;
+            const innerRadius = radius * 0.6;
+
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            const total = va + bva + nva;
+            const colors = ['#10b981', '#6366f1', '#ef4444'];
+            const values = [va, bva, nva];
+            const pcts = [vaPct, bvaPct, nvaPct];
+
+            let startAngle = -Math.PI / 2;
+
+            values.forEach((val, i) => {
+                const sliceAngle = (val / total) * 2 * Math.PI;
                 
-                <button id="export-report-btn" class="cyber-btn export-btn">
-                    📥 СКАЧАТЬ ПОЛНЫЙ ОТЧЕТ
-                </button>
-            </div>
-        </aside>
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+                ctx.arc(centerX, centerY, innerRadius, startAngle + sliceAngle, startAngle, true);
+                ctx.closePath();
+                ctx.fillStyle = colors[i];
+                ctx.fill();
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-            <h2 class="section-title">СЕТКА ЗАНЯТИЙ И ТРЕНИНГОВ</h2>
-            <div id="sessions-grid" class="sessions-grid">
-                <!-- Sessions injected by JS -->
-            </div>
-        </main>
-    </div>
+                // Подпись процента
+                const midAngle = startAngle + sliceAngle / 2;
+                const labelRadius = (radius + innerRadius) / 2;
+                const labelX = centerX + Math.cos(midAngle) * labelRadius;
+                const labelY = centerY + Math.sin(midAngle) * labelRadius;
 
-    <!-- MODAL -->
-    <div id="audit-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-title">ОЦЕНКА КОМПЕТЕНЦИЙ</h3>
-                <button class="close-modal">&times;</button>
-            </div>
-            <div class="modal-body" id="modal-body">
-                <!-- Dynamic Content -->
-            </div>
-            <div class="modal-footer">
-                <button id="save-audit-btn" class="cyber-btn save-btn">СОХРАНИТЬ АУДИТ ДАННЫХ</button>
-            </div>
-        </div>
-    </div>
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(fmtPct(pcts[i]), labelX, labelY);
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="toast">Данные сохранены</div>
+                startAngle += sliceAngle;
+            });
 
-    <script src="script.js"></script>
+            // Центральный текст
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fmtMoney(total), centerX, centerY);
+            
+            ctx.font = '12px Arial';
+            ctx.fillStyle = '#64748b';
+            ctx.fillText('Итого', centerX, centerY + 20);
+        }
+
+        function renderProfitAnalysis(params, totalCost1, totalCostFact) {
+            const revenue = params.revenue;
+            const profitIdeal = revenue - totalCost1;
+            const profitFact = revenue - totalCostFact;
+            const roiIdeal = totalCost1 > 0 ? (profitIdeal / totalCost1) * 100 : 0;
+            const roiFact = totalCostFact > 0 ? (profitFact / totalCostFact) * 100 : 0;
+            const marginDrop = roiIdeal - roiFact;
+
+            document.getElementById('kpi-profit-ideal').textContent = fmtMoney(profitIdeal);
+            document.getElementById('kpi-profit-fact').textContent = fmtMoney(profitFact);
+            document.getElementById('kpi-margin-drop').textContent = fmtNum(Math.abs(marginDrop), 1) + ' п.п.';
+
+            // Bar Chart структуры выручки
+            const profitContainer = document.getElementById('profitBarChart');
+            const costShare = (totalCostFact / revenue) * 100;
+            const profitShare = (profitFact / revenue) * 100;
+            
+            profitContainer.innerHTML = `
+                <div class="bar-row">
+                    <div class="bar-label">Выручка</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, var(--primary) ${costShare}%, var(--success) ${costShare}% 100%)"></div>
+                    </div>
+                    <span class="small" style="min-width:120px">Себестоимость: ${fmtPct(costShare)} | Прибыль: ${fmtPct(profitShare)}</span>
+                </div>
+            `;
+
+            // Таблица
+            const tbody = document.getElementById('profitTableBody');
+            tbody.innerHTML = `
+                <tr>
+                    <td>Выручка</td>
+                    <td>${fmtMoney(revenue)}</td>
+                    <td>${fmtMoney(revenue)}</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>Себестоимость</td>
+                    <td>${fmtMoney(totalCost1)}</td>
+                    <td>${fmtMoney(totalCostFact)}</td>
+                    <td class="text-danger-custom">+${fmtMoney(totalCostFact - totalCost1)}</td>
+                </tr>
+                <tr class="fw-bold">
+                    <td>Прибыль</td>
+                    <td class="text-success-custom">${fmtMoney(profitIdeal)}</td>
+                    <td class="text-warning-custom">${fmtMoney(profitFact)}</td>
+                    <td class="text-danger-custom">-${fmtMoney(profitIdeal - profitFact)}</td>
+                </tr>
+                <tr>
+                    <td>Рентабельность</td>
+                    <td>${fmtPct(roiIdeal)}</td>
+                    <td>${fmtPct(roiFact)}</td>
+                    <td class="text-danger-custom">-${fmtNum(Math.abs(marginDrop), 1)} п.п.</td>
+                </tr>
+            `;
+        }
+
+        function renderRisks(taskCosts, params) {
+            // Затраты до шага 7 (шаги 1-6)
+            const costsBefore7 = taskCosts.filter(t => {
+                const numId = parseInt(t.id);
+                return numId < 7 || t.id === '5a' || t.id === '5b';
+            }).reduce((sum, t) => sum + t.costFact, 0);
+
+            const rejectProb = params.rejectProb / 100;
+            const expectedLoss = costsBefore7 * rejectProb;
+            const revenue = params.revenue;
+            const totalCostFact = taskCosts.reduce((sum, t) => sum + t.costFact, 0);
+            const adjustedProfit = revenue - totalCostFact - expectedLoss;
+            const adjustedRoi = totalCostFact > 0 ? (adjustedProfit / totalCostFact) * 100 : 0;
+
+            document.getElementById('risk-costs-before-7').textContent = fmtMoney(costsBefore7);
+            document.getElementById('risk-reject-prob').textContent = fmtPct(params.rejectProb);
+            document.getElementById('risk-expected-loss').textContent = fmtMoney(expectedLoss);
+            document.getElementById('risk-adjusted-roi').textContent = fmtPct(adjustedRoi);
+
+            // Расчёт цикла
+            let cycleASIS = 0;
+            let cycleIdeal = 0;
+
+            timeGroups.forEach(group => {
+                if (group.parallel) {
+                    // Для параллельных задач берём max
+                    const groupTasks = group.tasks.map(tid => tasks.find(t => t.id === tid));
+                    const daysValues = groupTasks.map(t => t.days * t.k);
+                    cycleASIS += Math.max(...daysValues);
+                    cycleIdeal += Math.max(...groupTasks.map(t => t.days));
+                } else {
+                    const groupTask = tasks.find(t => t.id === group.tasks[0]);
+                    if (groupTask) {
+                        cycleASIS += groupTask.days * groupTask.k;
+                        cycleIdeal += groupTask.days;
+                    }
+                }
+            });
+
+            const delay = Math.max(0, cycleASIS - params.contractDays);
+            const penaltyPerDay = params.placementBudget * 0.001;
+            const totalPenalty = delay * penaltyPerDay;
+
+            document.getElementById('cycle-asis').textContent = fmtNum(cycleASIS, 1) + ' дн.';
+            document.getElementById('cycle-ideal').textContent = fmtNum(cycleIdeal, 1) + ' дн.';
+            document.getElementById('cycle-delay').textContent = fmtNum(delay, 1) + ' дн.';
+            document.getElementById('cycle-penalty').textContent = fmtMoney(totalPenalty);
+
+            // Упущенная выгода
+            const creativeTasks = taskCosts.filter(t => t.participant === 'creative');
+            const creativeHoursFact = creativeTasks.reduce((sum, t) => sum + t.hours * t.k, 0);
+            const creativeHoursIdeal = creativeTasks.reduce((sum, t) => sum + t.hours, 0);
+            
+            const projectsPerYear = params.creativeFund > 0 ? Math.floor(params.creativeFund / creativeHoursFact) : 0;
+            const projectsPerYearIdeal = params.creativeFund > 0 ? Math.floor(params.creativeFund / creativeHoursIdeal) : 0;
+            const lostProjects = projectsPerYearIdeal - projectsPerYear;
+            
+            const profitPerProject = revenue - totalCostFact;
+            const lostProfit = lostProjects * profitPerProject;
+
+            document.getElementById('opp-creative-fact').textContent = fmtNum(creativeHoursFact, 0) + ' ч';
+            document.getElementById('opp-creative-ideal').textContent = fmtNum(creativeHoursIdeal, 0) + ' ч';
+            document.getElementById('opp-projects-year').textContent = projectsPerYear + ` (идеал: ${projectsPerYearIdeal})`;
+            document.getElementById('opp-lost-profit').textContent = fmtMoney(Math.max(0, lostProfit));
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            recalc();
+        });
+    </script>
 </body>
 </html>
